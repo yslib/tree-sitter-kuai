@@ -1,0 +1,31 @@
+@![std::math]
+// ^ module
+@[local, gpu(device=0),] env E { ..base; avg=std::mean; }
+//       ^ attribute
+//           ^ variable.parameter
+//                       ^ keyword.type
+//                           ^ module
+//                               ^ operator
+//                                       ^ variable.member
+func score<F:Frame>(xs:(f32|F), bounds:(T|[_,N]))->f32[..F] {
+//   ^ function
+//        ^ punctuation.bracket
+//         ^ type.parameter
+//                      ^ type.builtin
+//                                         ^ constant.builtin
+//                                           ^ constant
+    let v = @math { xs };
+//           ^ attribute
+    [ops::sum(v[i,k] | k in K) if i < N else .5 | (i,j) in pairs]
+//        ^ function.call
+//                   ^ operator
+//                             ^ keyword.conditional
+//                                  ^ operator
+//                                           ^ number.float
+//                                                 ^ variable.parameter
+//                                                   ^ variable.parameter
+}
+let a = vec.norm::<T>(options=@inline); // note
+//          ^ function.method.call
+//                             ^ attribute
+//                                      ^ comment

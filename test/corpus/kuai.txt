@@ -1,0 +1,225 @@
+==================
+Tensor literal and comprehension
+==================
+
+let data = [1 2; 3 4];
+let clipped = [x if x > 0 else 0 | x in data];
+
+---
+
+(source_file
+  (top_item
+    (simple_stmt
+      (var_decl_stmt
+        (identifier)
+        (conditional_expr
+          (equality_expr
+            (comparison_expr
+              (term_expr
+                (factor_expr
+                  (unary_expr
+                    (postfix_expr
+                      (array_literal
+                        (conditional_expr
+                          (equality_expr
+                            (comparison_expr
+                              (term_expr
+                                (factor_expr
+                                  (unary_expr
+                                    (postfix_expr
+                                      (integer_literal))))))))
+                        (conditional_expr
+                          (equality_expr
+                            (comparison_expr
+                              (term_expr
+                                (factor_expr
+                                  (unary_expr
+                                    (postfix_expr
+                                      (integer_literal))))))))
+                        (conditional_expr
+                          (equality_expr
+                            (comparison_expr
+                              (term_expr
+                                (factor_expr
+                                  (unary_expr
+                                    (postfix_expr
+                                      (integer_literal))))))))
+                        (conditional_expr
+                          (equality_expr
+                            (comparison_expr
+                              (term_expr
+                                (factor_expr
+                                  (unary_expr
+                                    (postfix_expr
+                                      (integer_literal)))))))))))))))))))
+  (top_item
+    (simple_stmt
+      (var_decl_stmt
+        (identifier)
+        (conditional_expr
+          (equality_expr
+            (comparison_expr
+              (term_expr
+                (factor_expr
+                  (unary_expr
+                    (postfix_expr
+                      (array_literal
+                        (qualified_expr
+                          (conditional_expr
+                            (equality_expr
+                              (comparison_expr
+                                (term_expr
+                                  (factor_expr
+                                    (unary_expr
+                                      (postfix_expr
+                                        (identifier)))))))
+                            (equality_expr
+                              (comparison_expr
+                                (term_expr
+                                  (factor_expr
+                                    (unary_expr
+                                      (postfix_expr
+                                        (identifier)))))
+                                (term_expr
+                                  (factor_expr
+                                    (unary_expr
+                                      (postfix_expr
+                                        (integer_literal)))))))
+                            (conditional_expr
+                              (equality_expr
+                                (comparison_expr
+                                  (term_expr
+                                    (factor_expr
+                                      (unary_expr
+                                        (postfix_expr
+                                          (integer_literal)))))))))
+                          (qualifier
+                            (pattern
+                              (identifier))
+                            (generator_source
+                              (conditional_expr
+                                (equality_expr
+                                  (comparison_expr
+                                    (term_expr
+                                      (factor_expr
+                                        (unary_expr
+                                          (postfix_expr
+                                            (identifier)))))))))))))))))))))))
+
+==================
+File environment, generic function and attribute
+==================
+
+@![std::math]
+@export(name="scale")
+func scale<F:Frame>(xs:(f32|F))->f32[..F] {
+    [x*2 | x in xs]
+}
+
+---
+
+(source_file
+  (file_env
+    (env_expr
+      (path
+        (identifier)
+        (identifier))))
+  (top_item
+    (func_decl
+      (attribute
+        (attribute_item
+          (path
+            (identifier))
+          (argument
+            (identifier)
+            (conditional_expr
+              (equality_expr
+                (comparison_expr
+                  (term_expr
+                    (factor_expr
+                      (unary_expr
+                        (postfix_expr
+                          (string_literal)))))))))))
+      (func_proto
+        (identifier)
+        (generic_param_list
+          (generic_param
+            (identifier)
+            (type_expr
+              (named_type
+                (identifier)))))
+        (param_list
+          (param
+            (identifier)
+            (type_expr
+              (generator_type
+                (type_expr
+                  (primitive_type))
+                (frame_pattern
+                  (identifier))))))
+        (type_expr
+          (primitive_type)
+          (type_shape
+            (shape_item
+              (identifier)))))
+      (block
+        (conditional_expr
+          (equality_expr
+            (comparison_expr
+              (term_expr
+                (factor_expr
+                  (unary_expr
+                    (postfix_expr
+                      (array_literal
+                        (qualified_expr
+                          (conditional_expr
+                            (equality_expr
+                              (comparison_expr
+                                (term_expr
+                                  (factor_expr
+                                    (unary_expr
+                                      (postfix_expr
+                                        (identifier)))
+                                    (unary_expr
+                                      (postfix_expr
+                                        (integer_literal))))))))
+                          (qualifier
+                            (pattern
+                              (identifier))
+                            (generator_source
+                              (conditional_expr
+                                (equality_expr
+                                  (comparison_expr
+                                    (term_expr
+                                      (factor_expr
+                                        (unary_expr
+                                          (postfix_expr
+                                            (identifier)))))))))))))))))))))))
+
+==================
+Recover after an incomplete expression
+==================
+
+let x = ;
+let y = 1;
+
+---
+
+(source_file
+  (top_item
+    (simple_stmt
+      (var_decl_stmt
+        (identifier)
+        (ERROR))))
+  (top_item
+    (simple_stmt
+      (var_decl_stmt
+        (identifier)
+        (conditional_expr
+          (equality_expr
+            (comparison_expr
+              (term_expr
+                (factor_expr
+                  (unary_expr
+                    (postfix_expr
+                      (integer_literal))))))))))))

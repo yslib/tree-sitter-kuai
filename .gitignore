@@ -1,0 +1,7 @@
+/codegen/target/
+/*.so
+/*.dll
+/*.dylib
+/*.lib
+/*.exp
+/*.obj

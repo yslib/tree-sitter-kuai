@@ -1,0 +1,21 @@
+{
+  "grammars": [
+    {
+      "name": "kuai",
+      "camelcase": "Kuai",
+      "scope": "source.kuai",
+      "path": ".",
+      "highlights": "queries/neovim/highlights.scm",
+      "file-types": [
+        "ku"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Tree-sitter grammar for Kuai",
+    "links": {
+      "repository": "https://github.com/yslib/tree-sitter-kuai"
+    }
+  }
+}
